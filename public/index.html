@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROHIS SMANSA - Rohani Islam</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-mosque"></i>
+                <h1>ROHIS SMANSA</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="tata-cara.html"><i class="fas fa-book-quran"></i> Tata Cara</a></li>
+                    <li><a href="jadwal.html"><i class="fas fa-clock"></i> Jadwal</a></li>
+                    <li><a href="daftar.html"><i class="fas fa-user-plus"></i> Daftar</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Selamat Datang di</h2>
+            <h1>ROHANI ISLAM SMANSA</h1>
+            <p>Membangun generasi Qur'ani yang berakhlakul karimah</p>
+            <a href="tata-cara.html" class="btn-primary">Pelajari Tata Cara</a>
+        </div>
+        <div class="hero-decoration">
+            <div class="circle c1"></div>
+            <div class="circle c2"></div>
+            <div class="circle c3"></div>
+        </div>
+    </section>
+
+    <!-- Jadwal Sholat Section -->
+    <section class="jadwal-sholat" id="jadwal">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Jadwal Sholat Hari Ini</h2>
+                <p id="tanggal">Jakarta, 23 Februari 2026</p>
+            </div>
+            <div class="jadwal-grid">
+                <div class="jadwal-card imsak">
+                    <div class="icon"><i class="fas fa-moon"></i></div>
+                    <h3>Imsak</h3>
+                    <p class="waktu">04:15</p>
+                    <span class="keterangan">Waktu memulai puasa</span>
+                </div>
+                <div class="jadwal-card subuh">
+                    <div class="icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Subuh</h3>
+                    <p class="waktu">04:25</p>
+                    <span class="keterangan">Terbit: 05:45</span>
+                </div>
+                <div class="jadwal-card dzuhur">
+                    <div class="icon"><i class="fas fa-sun"></i></div>
+                    <h3>Dzuhur</h3>
+                    <p class="waktu">12:00</p>
+                    <span class="keterangan">Berakhir: 15:08</span>
+                </div>
+                <div class="jadwal-card ashar">
+                    <div class="icon"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Ashar</h3>
+                    <p class="waktu">15:08</p>
+                    <span class="keterangan">Berakhir: 18:22</span>
+                </div>
+                <div class="jadwal-card maghrib">
+                    <div class="icon"><i class="fas fa-sunset"></i></div>
+                    <h3>Maghrib</h3>
+                    <p class="waktu">18:22</p>
+                    <span class="keterangan">Terbit: 18:22</span>
+                </div>
+                <div class="jadwal-card isya">
+                    <div class="icon"><i class="fas fa-moon"></i></div>
+                    <h3>Isya</h3>
+                    <p class="waktu">19:35</p>
+                    <span class="keterangan">Berakhir: 04:25</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-quran"></i>
+                    <h3>Tata Cara</h3>
+                    <p>Pelajari tata cara sholat, puasa, zakat, dan Haji dengan lengkap</p>
+                    <a href="tata-cara.html" class="btn-link">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Jadwal Lengkap</h3>
+                    <p>Jadwal imam, imsak, dan kegiatan Rohis sepanjang tahun</p>
+                    <a href="jadwal.html" class="btn-link">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Daftar Ekstra</h3>
+                    <p>Bergabunglah dengan kegiatan Rohis SMANSA</p>
+                    <a href="daftar.html" class="btn-link">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Puasa -->
+    <section class="countdown-section">
+        <div class="container">
+            <div class="countdown-box">
+                <h2><i class="fas fa-star-and-crescent"></i> Hitung Mundur Ramadan 2026</h2>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span id="hari">27</span>
+                        <label>Hari</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="jam">08</span>
+                        <label>Jam</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="menit">45</span>
+                        <label>Menit</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="detik">32</span>
+                        <label>Detik</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ROHIS SMANSA</h3>
+                    <p>Rohani Islam SMANSA siap membimbing Anda dalam menuntut ilmu agama Islam.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Cepat</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="tata-cara.html">Tata Cara</a></li>
+                        <li><a href="jadwal.html">Jadwal</a></li>
+                        <li><a href="daftar.html">Daftar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> rohis@smanesa.sch.id</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234567</li>
+                        <li><i class="fas fa-map-marker"></i> SMANSA, Jakarta</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rohis SMANSA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown to Ramadan 2026 (March 1, 2026)
+        const ramadan2026 = new Date('2026-03-01T00:00:00+07:00');
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diff = ramadan2026 - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('hari').textContent = days.toString().padStart(2, '0');
+                document.getElementById('jam').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('menit').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('detik').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                // Ramadan has started!
+                document.getElementById('hari').textContent = '00';
+                document.getElementById('jam').textContent = '00';
+                document.getElementById('menit').textContent = '00';
+                document.getElementById('detik').textContent = '00';
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Fetch prayer schedule from API
+        async function loadJadwalSholat() {
+            try {
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                
+                // Using Aladhan API for prayer times
+                const response = await fetch(`https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=-6.2088&longitude=106.8456&method=11`);
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    const todayData = data.data[day - 1];
+                    if (todayData) {
+                        const timings = todayData.timings;
+                        
+                        // Update prayer times
+                        document.querySelector('.jadwal-card.imsak .waktu').textContent = timings.Imsak.substring(0, 5);
+                        document.querySelector('.jadwal-card.subuh .waktu').textContent = timings.Fajr.substring(0, 5);
+                        document.querySelector('.jadwal-card.dzuhur .waktu').textContent = timings.Dhuhr.substring(0, 5);
+                        document.querySelector('.jadwal-card.ashar .waktu').textContent = timings.Asr.substring(0, 5);
+                        document.querySelector('.jadwal-card.maghrib .waktu').textContent = timings.Maghrib.substring(0, 5);
+                        document.querySelector('.jadwal-card.isya .waktu').textContent = timings.Isha.substring(0, 5);
+                        
+                        // Update date display
+                        const dateStr = today.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                        document.getElementById('tanggal').textContent = 'Jakarta, ' + dateStr;
+                    }
+                }
+            } catch (error) {
+                console.log('Using default prayer times');
+            }
+        }
+        
+        loadJadwalSholat();
+        // Refresh prayer times every hour
+        setInterval(loadJadwalSholat, 3600000);
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
