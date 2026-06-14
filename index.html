@@ -1,220 +1,347 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROHIS SMANSA - Rohani Islam</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RUS Islamic Youth — Rohis SMK Raden Umar Said</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <i class="fas fa-mosque"></i>
-                <h1>ROHIS SMANSA</h1>
+
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-mosque"></i></div>
+        RUS Islamic Youth
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#program" class="nav-link">Program</a>
+        <a href="#jadwal" class="nav-link">Jadwal</a>
+        <a href="#galeri" class="nav-link">Galeri</a>
+        <a href="daftar.html" class="nav-link nav-cta">Gabung Kami</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+      <div class="hero-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+      </div>
+    </div>
+    <div class="hero-content container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-badge" id="heroBadge">
+            <span class="hero-badge-dot"></span>
+            Tahun Ajaran 2025/2026
+          </div>
+          <h1 id="heroTitle">RUS <span>Islamic</span><br>Youth</h1>
+          <p class="hero-desc" id="heroDesc">Membangun generasi muda Qur'ani yang berakhlakul karimah, cerdas, dan siap
+            menebar manfaat bagi semesta alam.</p>
+          <div class="hero-actions" id="heroActions">
+            <a href="daftar.html" class="btn btn-gold"><i class="fas fa-user-plus"></i> Daftar Sekarang</a>
+            <a href="#tentang" class="btn btn-outline">Kenali Kami</a>
+          </div>
+          <div class="hero-stats" id="heroStats">
+            <div class="stat-item">
+              <div class="stat-num"><span id="counterMembers">0</span>+</div>
+              <div class="stat-label">Anggota Aktif</div>
             </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Beranda</a></li>
-                    <li><a href="tata-cara.html"><i class="fas fa-book-quran"></i> Tata Cara</a></li>
-                    <li><a href="jadwal.html"><i class="fas fa-clock"></i> Jadwal</a></li>
-                    <li><a href="daftar.html"><i class="fas fa-user-plus"></i> Daftar</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
+            <div class="stat-item">
+              <div class="stat-num"><span id="counterYears">0</span></div>
+              <div class="stat-label">Tahun Membina</div>
             </div>
+            <div class="stat-item">
+              <div class="stat-num"><span id="counterPrograms">0</span></div>
+              <div class="stat-label">Program Kegiatan</div>
+            </div>
+          </div>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Selamat Datang di</h2>
-            <h1>ROHANI ISLAM SMANSA</h1>
-            <p>Membangun generasi Qur'ani yang berakhlakul karimah</p>
-            <a href="tata-cara.html" class="btn-primary">Pelajari Tata Cara</a>
+        <div class="hero-visual">
+          <div class="hadith-card" id="hadithCard">
+            <i class="hadith-icon fas fa-book-quran"></i>
+            <div class="hadith-arabic">وَخَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
+            <p class="hadith-text">"Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain."</p>
+            <span class="hadith-source">— HR. Ahmad —</span>
+          </div>
         </div>
-        <div class="hero-decoration">
-            <div class="circle c1"></div>
-            <div class="circle c2"></div>
-            <div class="circle c3"></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-indicator-line"></div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="tentang section-pad">
+    <div class="container tentang-grid">
+      <div class="img-frame reveal-scale">
+        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?q=80&w=800&auto=format&fit=crop"
+          alt="Kegiatan Rohis">
+        <div class="exp-badge">
+          <span class="exp-num">10+</span>
+          <span class="exp-label">Tahun Membina</span>
         </div>
-    </section>
-
-    <!-- Jadwal Sholat Section -->
-    <section class="jadwal-sholat" id="jadwal">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fas fa-clock"></i> Jadwal Sholat Hari Ini</h2>
-                <p id="tanggal">Jakarta, 23 Februari 2026</p>
-            </div>
-            <div class="jadwal-grid">
-                <div class="jadwal-card imsak">
-                    <div class="icon"><i class="fas fa-moon"></i></div>
-                    <h3>Imsak</h3>
-                    <p class="waktu">04:15</p>
-                    <span class="keterangan">Waktu memulai puasa</span>
-                </div>
-                <div class="jadwal-card subuh">
-                    <div class="icon"><i class="fas fa-cloud"></i></div>
-                    <h3>Subuh</h3>
-                    <p class="waktu">04:25</p>
-                    <span class="keterangan">Terbit: 05:45</span>
-                </div>
-                <div class="jadwal-card dzuhur">
-                    <div class="icon"><i class="fas fa-sun"></i></div>
-                    <h3>Dzuhur</h3>
-                    <p class="waktu">12:00</p>
-                    <span class="keterangan">Berakhir: 15:08</span>
-                </div>
-                <div class="jadwal-card ashar">
-                    <div class="icon"><i class="fas fa-cloud-sun"></i></div>
-                    <h3>Ashar</h3>
-                    <p class="waktu">15:08</p>
-                    <span class="keterangan">Berakhir: 18:22</span>
-                </div>
-                <div class="jadwal-card maghrib">
-                    <div class="icon"><i class="fas fa-sunset"></i></div>
-                    <h3>Maghrib</h3>
-                    <p class="waktu">18:22</p>
-                    <span class="keterangan">Terbit: 18:22</span>
-                </div>
-                <div class="jadwal-card isya">
-                    <div class="icon"><i class="fas fa-moon"></i></div>
-                    <h3>Isya</h3>
-                    <p class="waktu">19:35</p>
-                    <span class="keterangan">Berakhir: 04:25</span>
-                </div>
-            </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Tentang Kami</p>
+        <h2 class="section-title reveal stagger-1">Membentuk Karakter<br>Berlandaskan Iman</h2>
+        <p class="reveal stagger-2" id="tentangContent"
+          style="color:var(--slate-600); line-height:1.8; margin-bottom:1.5rem;">
+          RUS Islamic Youth adalah ekstrakurikuler kerohanian Islam di SMK Raden Umar Said yang berdedikasi membina
+          karakter siswa melalui kegiatan keagamaan, sosial, dan pengembangan diri.
+        </p>
+        <ul class="feature-list reveal stagger-3">
+          <li class="feature-item">
+            <div class="feature-dot"><i class="fas fa-check"></i></div> Pembinaan Akhlakul Karimah
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><i class="fas fa-check"></i></div> Bimbingan Membaca Al-Qur'an
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><i class="fas fa-check"></i></div> Pengembangan Soft Skill Islami
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot"><i class="fas fa-check"></i></div> Kegiatan Sosial & Dakwah
+          </li>
+        </ul>
+        <div class="reveal stagger-4" style="margin-top:2rem;">
+          <a href="daftar.html" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Bergabung Sekarang</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Info Cards -->
-    <section class="info-section">
-        <div class="container">
-            <div class="info-grid">
-                <div class="info-card">
-                    <i class="fas fa-quran"></i>
-                    <h3>Tata Cara</h3>
-                    <p>Pelajari tata cara sholat, puasa, zakat, dan Haji dengan lengkap</p>
-                    <a href="tata-cara.html" class="btn-link">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="info-card">
-                    <i class="fas fa-calendar-alt"></i>
-                    <h3>Jadwal Lengkap</h3>
-                    <p>Jadwal imam, imsak, dan kegiatan Rohis sepanjang tahun</p>
-                    <a href="jadwal.html" class="btn-link">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="info-card">
-                    <i class="fas fa-user-friends"></i>
-                    <h3>Daftar Ekstra</h3>
-                    <p>Bergabunglah dengan kegiatan Rohis SMANSA</p>
-                    <a href="daftar.html" class="btn-link">Daftar Sekarang <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+  <!-- PROGRAM -->
+  <section id="program" class="program section-pad">
+    <div class="container">
+      <div style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+        <p class="eyebrow reveal">Program Kami</p>
+        <h2 class="section-title reveal stagger-1">Kegiatan Unggulan</h2>
+        <p class="section-lead reveal stagger-2" style="margin:0 auto;">Program terstruktur untuk membentuk generasi
+          muslim yang cerdas dan berakhlak.</p>
+      </div>
+      <div class="program-grid" id="programGrid">
+        <!-- Loaded from API or default -->
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL -->
+  <section id="jadwal" class="jadwal section-pad">
+    <div class="container">
+      <div
+        style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <p class="eyebrow reveal">Agenda</p>
+          <h2 class="section-title reveal stagger-1">Jadwal Kegiatan</h2>
+          <p class="section-lead reveal stagger-2">Kegiatan rutin yang menanti partisipasi aktifmu.</p>
         </div>
-    </section>
+        <a href="jadwal.html" class="btn btn-outline reveal">Lihat Jadwal Lengkap <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="jadwal-grid" id="jadwalGrid">
+        <!-- Loaded from API -->
+      </div>
+    </div>
+  </section>
 
-    <!-- Countdown Puasa -->
-    <section class="countdown-section">
-        <div class="container">
-            <div class="countdown-box">
-                <h2><i class="fas fa-star-and-crescent"></i> Hitung Mundur Ramadan 2026</h2>
-                <div class="countdown">
-                    <div class="countdown-item">
-                        <span id="hari">27</span>
-                        <label>Hari</label>
-                    </div>
-                    <div class="countdown-item">
-                        <span id="jam">08</span>
-                        <label>Jam</label>
-                    </div>
-                    <div class="countdown-item">
-                        <span id="menit">45</span>
-                        <label>Menit</label>
-                    </div>
-                    <div class="countdown-item">
-                        <span id="detik">32</span>
-                        <label>Detik</label>
-                    </div>
-                </div>
-            </div>
+  <!-- GALERI -->
+  <section id="galeri" class="galeri section-pad">
+    <div class="container">
+      <div style="text-align:center; max-width:600px; margin:0 auto 1.5rem;">
+        <p class="eyebrow reveal">Momen</p>
+        <h2 class="section-title reveal stagger-1">Galeri Kegiatan</h2>
+      </div>
+      <div class="gallery-grid" id="galeriGrid">
+        <!-- Loaded from API -->
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="kontak section-pad">
+    <div class="container kontak-grid">
+      <div>
+        <p class="eyebrow reveal">Hubungi Kami</p>
+        <h2 class="section-title reveal stagger-1">Mari Bergabung<br>& Berkolaborasi</h2>
+        <p style="color:var(--slate-500); margin-bottom:2rem;" class="reveal stagger-2">Punya pertanyaan atau ingin
+          mendaftar? Jangan ragu untuk menghubungi kami.</p>
+        <div class="contact-item reveal stagger-2">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h5>Sekretariat</h5>
+            <p>Masjid Raya SMK Raden Umar Said, Jl. Sukun Raya No.09, Besito, Kec. Gebog, Kudus, Jawa Tengah 59333</p>
+          </div>
         </div>
-    </section>
+        <a href="https://www.instagram.com/rus.rohis" target="_blank" class="contact-item reveal stagger-3"
+          style="display:flex; gap:1rem; align-items:flex-start; text-decoration:none;">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <h5>Instagram</h5>
+            <p>@rus.rohis</p>
+          </div>
+        </a>
+      </div>
+      <div class="kontak-form reveal-scale">
+        <h3>Kirim Pesan</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Nama lengkap Anda" required>
+          </div>
+          <div class="form-group">
+            <label>Alamat Email</label>
+            <input type="email" placeholder="email@contoh.com" required>
+          </div>
+          <div class="form-group">
+            <label>Pesan</label>
+            <textarea rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan <i
+              class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>ROHIS SMANSA</h3>
-                    <p>Rohani Islam SMANSA siap membimbing Anda dalam menuntut ilmu agama Islam.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Link Cepat</h4>
-                    <ul>
-                        <li><a href="index.html">Beranda</a></li>
-                        <li><a href="tata-cara.html">Tata Cara</a></li>
-                        <li><a href="jadwal.html">Jadwal</a></li>
-                        <li><a href="daftar.html">Daftar</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Kontak</h4>
-                    <ul>
-                        <li><i class="fas fa-envelope"></i> rohis@smanesa.sch.id</li>
-                        <li><i class="fas fa-phone"></i> (021) 1234567</li>
-                        <li><i class="fas fa-map-marker"></i> SMANSA, Jakarta</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Rohis SMANSA. All rights reserved.</p>
-            </div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon"><i class="fas fa-mosque"></i></div>
+            RUS Islamic Youth
+          </div>
+          <p>Rohani Islam SMK Raden Umar Said. Membina generasi muda muslim yang berakhlakul karimah dan siap
+            berkontribusi bagi masyarakat.</p>
         </div>
-    </footer>
+        <div>
+          <h5>Navigasi</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tata-cara.html">Tata Cara Ibadah</a></li>
+            <li><a href="jadwal.html">Jadwal Kegiatan</a></li>
+            <li><a href="daftar.html">Daftar Anggota</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Kontak</h5>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com/rus.rohis" target="_blank"><i class="fab fa-instagram"
+                  style="width:16px"></i> @rus.rohis</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px"></i> Kudus, Jawa Tengah</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 RUS Islamic Youth. Semua hak dilindungi.</p>
+        <div class="social-links">
+          <a href="https://instagram.com/rus.rohis" target="_blank" class="social-link"><i
+              class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        // Countdown to Ramadan 2026 (March 1, 2026)
-        const ramadan2026 = new Date('2026-03-01T00:00:00+07:00');
-        
-        function updateCountdown() {
-            const now = new Date();
-            const diff = ramadan2026 - now;
-            
-            if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                
-                document.getElementById('hari').textContent = days.toString().padStart(2, '0');
-                document.getElementById('jam').textContent = hours.toString().padStart(2, '0');
-                document.getElementById('menit').textContent = minutes.toString().padStart(2, '0');
-                document.getElementById('detik').textContent = seconds.toString().padStart(2, '0');
-            }
-        }
-        
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const API = '/api';
 
-        // Update date
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const today = new Date();
-        document.getElementById('tanggal').textContent = today.toLocaleDateString('id-ID', options);
+    async function safeGet(url) {
+      try { const r = await fetch(url); const d = await r.json(); return d.success ? d.data : null; }
+      catch { return null; }
+    }
 
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-    </script>
+    const defaultPrograms = [
+      { judul: 'Kajian Rutin', deskripsi: 'Mengkaji tafsir Al-Qur\'an, hadits, dan fiqih dengan pemateri kompeten untuk memperdalam wawasan keislaman.', icon: 'fas fa-book-open' },
+      { judul: 'Bakti Sosial', deskripsi: 'Program kepedulian masyarakat, penggalangan dana, dan berbagi dengan sesama yang membutuhkan.', icon: 'fas fa-hands-holding-heart' },
+      { judul: 'Diklat Kepemimpinan', deskripsi: 'Pelatihan leadership dan manajemen organisasi untuk mencetak kader pemimpin masa depan umat.', icon: 'fas fa-users' },
+    ];
+    const defaultJadwal = [
+      { nama_kegiatan: 'Kajian Rutin (KAMIS)', lokasi: 'Ruang Sculpting', waktu: 'Kamis\n15:30 WIB' },
+      { nama_kegiatan: 'Tahsin & Tahfidz', lokasi: 'Ruang Kelas XI IPA 1', waktu: 'Ahad\n08:00 WIB' },
+      { nama_kegiatan: 'Sholat Duha Bersama', lokasi: 'Masjid Sekolah', waktu: 'Jumat\n06:30 WIB' },
+      { nama_kegiatan: 'Pengajian Umum', lokasi: 'Masjid Sekolah', waktu: 'Jumat\n15:30 WIB' },
+    ];
+    const defaultGaleri = [
+      'https://images.unsplash.com/photo-1594901768822-b51f0c2e6424?q=80&w=800&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1564769662533-4f00a87b4056?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1606761568499-6d2451b23c66?q=80&w=600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1585036156171-384164a8c675?q=80&w=600&auto=format&fit=crop',
+    ];
+
+    async function loadPage() {
+      // Programs
+      const programs = await safeGet(API + '/program') || defaultPrograms;
+      document.getElementById('programGrid').innerHTML = programs.map(p => `
+    <div class="program-card reveal stagger-${Math.min(programs.indexOf(p) + 1, 5)}">
+      <div class="prog-icon"><i class="${p.icon || 'fas fa-star'}"></i></div>
+      <h3>${p.judul}</h3>
+      <p>${p.deskripsi}</p>
+    </div>`).join('');
+
+      // Jadwal
+      const jadwal = await safeGet(API + '/jadwal') || defaultJadwal;
+      document.getElementById('jadwalGrid').innerHTML = jadwal.map(j => `
+    <div class="jadwal-card reveal">
+      <div class="jadwal-time">${j.waktu.replace('\n', '<br>')}</div>
+      <div class="jadwal-info">
+        <h4>${j.nama_kegiatan}</h4>
+        <p><i class="fas fa-map-marker-alt"></i>${j.lokasi}</p>
+      </div>
+    </div>`).join('');
+
+      // Galeri
+      const galeri = await safeGet(API + '/galeri');
+      const imgs = galeri ? galeri.map(g => g.image_url) : defaultGaleri;
+      document.getElementById('galeriGrid').innerHTML = imgs.map((src, i) => `
+    <div class="gallery-item reveal-scale stagger-${Math.min(i + 1, 5)}">
+      <img src="${src}" alt="Galeri ${i + 1}" loading="lazy">
+      <div class="gallery-overlay">
+        <i class="fas fa-search-plus"></i>
+      </div>
+    </div>`).join('');
+
+      // Tentang
+      const tentang = await safeGet(API + '/tentang');
+      if (tentang?.content) document.getElementById('tentangContent').textContent = tentang.content;
+
+      initReveal();
+    }
+
+    loadPage();
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Terkirim! ✓';
+      btn.style.background = 'var(--green-600)';
+      setTimeout(() => { e.target.reset(); btn.innerHTML = 'Kirim Pesan <i class="fas fa-paper-plane"></i>'; btn.style.background = ''; }, 3000);
+    });
+  </script>
 </body>
+
 </html>

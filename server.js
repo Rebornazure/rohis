@@ -1,3 +1,4 @@
+// server.js
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
@@ -20,7 +21,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // GET - Ambil semua pendaftar
 app.get('/api/pendaftar', (req, res) => {
     const query = 'SELECT * FROM pendaftaran ORDER BY created_at DESC';
-    
+
     db.all(query, [], (err, rows) => {
         if (err) {
             res.status(500).json({ error: err.message });
@@ -33,7 +34,7 @@ app.get('/api/pendaftar', (req, res) => {
 // GET - Ambil pandidat berdasarkan ID
 app.get('/api/pendaftar/:id', (req, res) => {
     const query = 'SELECT * FROM pendaftaran WHERE id = ?';
-    
+
     db.get(query, [req.params.id], (err, row) => {
         if (err) {
             res.status(500).json({ error: err.message });
@@ -59,9 +60,9 @@ app.post('/api/pendaftar', (req, res) => {
 
     // Validation
     if (!nama_lengkap || !nis || !kelas || !jenis_kelamin || !no_wa) {
-        res.status(400).json({ 
-            success: false, 
-            error: 'Mohon lengkapi semua data yang wajib diisi!' 
+        res.status(400).json({
+            success: false,
+            error: 'Mohon lengkapi semua data yang wajib diisi!'
         });
         return;
     }
@@ -75,14 +76,14 @@ app.post('/api/pendaftar', (req, res) => {
 
     db.run(query, [
         nama_lengkap, nis, kelas, jenis_kelamin, no_wa, tanggal_daftar
-    ], function(err) {
+    ], function (err) {
         if (err) {
             res.status(500).json({ success: false, error: err.message });
             return;
         }
-        
-        res.json({ 
-            success: true, 
+
+        res.json({
+            success: true,
             message: 'Pendaftaran berhasil!',
             data: { id: this.lastID }
         });
@@ -92,25 +93,25 @@ app.post('/api/pendaftar', (req, res) => {
 // PUT - Update status pendaftar (admin)
 app.put('/api/pendaftar/:id/status', (req, res) => {
     const { status } = req.body;
-    
+
     if (!status) {
         res.status(400).json({ success: false, error: 'Status diperlukan' });
         return;
     }
 
     const query = 'UPDATE pendaftaran SET status = ? WHERE id = ?';
-    
-    db.run(query, [status, req.params.id], function(err) {
+
+    db.run(query, [status, req.params.id], function (err) {
         if (err) {
             res.status(500).json({ success: false, error: err.message });
             return;
         }
-        
+
         if (this.changes === 0) {
             res.status(404).json({ success: false, error: 'Pendaftaran tidak ditemukan' });
             return;
         }
-        
+
         res.json({ success: true, message: 'Status berhasil diupdate' });
     });
 });
@@ -118,18 +119,18 @@ app.put('/api/pendaftar/:id/status', (req, res) => {
 // DELETE - Hapus pendaftar (admin)
 app.delete('/api/pendaftar/:id', (req, res) => {
     const query = 'DELETE FROM pendaftaran WHERE id = ?';
-    
-    db.run(query, [req.params.id], function(err) {
+
+    db.run(query, [req.params.id], function (err) {
         if (err) {
             res.status(500).json({ success: false, error: err.message });
             return;
         }
-        
+
         if (this.changes === 0) {
             res.status(404).json({ success: false, error: 'Pendaftaran tidak ditemukan' });
             return;
         }
-        
+
         res.json({ success: true, message: 'Pendaftaran berhasil dihapus' });
     });
 });
@@ -152,7 +153,7 @@ app.get('/api/statistik', (req, res) => {
                 results[key] = row.count || row.total || 0;
             }
             completed++;
-            
+
             if (completed === Object.keys(queries).length) {
                 res.json({ success: true, data: results });
             }
@@ -162,6 +163,84 @@ app.get('/api/statistik', (req, res) => {
 
 // ==================== ADMIN ROUTES ====================
 
+// GET - Tentang Kami
+app.get('/api/tentang', (req, res) => {
+    db.get('SELECT * FROM tentang_kami LIMIT 1', [], (err, row) => {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, data: row });
+    });
+});
+app.put('/api/tentang', (req, res) => {
+    const { content } = req.body;
+    db.run('UPDATE tentang_kami SET content = ? WHERE id = 1', [content], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, message: 'Updated successfully' });
+    });
+});
+
+// GET - Program
+app.get('/api/program', (req, res) => {
+    db.all('SELECT * FROM program', [], (err, rows) => {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, data: rows });
+    });
+});
+app.post('/api/program', (req, res) => {
+    const { judul, deskripsi, icon } = req.body;
+    db.run('INSERT INTO program (judul, deskripsi, icon) VALUES (?, ?, ?)', [judul, deskripsi, icon], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, id: this.lastID });
+    });
+});
+app.delete('/api/program/:id', (req, res) => {
+    db.run('DELETE FROM program WHERE id = ?', [req.params.id], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
+// GET - Jadwal
+app.get('/api/jadwal', (req, res) => {
+    db.all('SELECT * FROM jadwal_kegiatan', [], (err, rows) => {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, data: rows });
+    });
+});
+app.post('/api/jadwal', (req, res) => {
+    const { nama_kegiatan, lokasi, waktu } = req.body;
+    db.run('INSERT INTO jadwal_kegiatan (nama_kegiatan, lokasi, waktu) VALUES (?, ?, ?)', [nama_kegiatan, lokasi, waktu], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, id: this.lastID });
+    });
+});
+app.delete('/api/jadwal/:id', (req, res) => {
+    db.run('DELETE FROM jadwal_kegiatan WHERE id = ?', [req.params.id], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
+// GET - Galeri
+app.get('/api/galeri', (req, res) => {
+    db.all('SELECT * FROM galeri', [], (err, rows) => {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, data: rows });
+    });
+});
+app.post('/api/galeri', (req, res) => {
+    const { image_url } = req.body;
+    db.run('INSERT INTO galeri (image_url) VALUES (?)', [image_url], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true, id: this.lastID });
+    });
+});
+app.delete('/api/galeri/:id', (req, res) => {
+    db.run('DELETE FROM galeri WHERE id = ?', [req.params.id], function (err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
 // Serve admin page
 app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
@@ -170,24 +249,24 @@ app.get('/admin', (req, res) => {
 // Login admin (simple session)
 app.post('/api/admin/login', (req, res) => {
     const { username, password } = req.body;
-    
+
     // Simple bcrypt comparison
     const bcrypt = require('bcryptjs');
-    
+
     db.get('SELECT * FROM admin WHERE username = ?', [username], (err, admin) => {
         if (err) {
             res.status(500).json({ success: false, error: err.message });
             return;
         }
-        
+
         if (!admin) {
             res.status(401).json({ success: false, error: 'Username tidak ditemukan' });
             return;
         }
-        
+
         if (bcrypt.compareSync(password, admin.password)) {
-            res.json({ 
-                success: true, 
+            res.json({
+                success: true,
                 message: 'Login berhasil',
                 admin: { id: admin.id, username: admin.username, nama_admin: admin.nama_admin }
             });
@@ -222,6 +301,6 @@ app.get('/tata-cara', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`🚀 Server ROHIS SMANSA berjalan di http://localhost:${PORT}`);
+    console.log(`🚀 Server RUS Islamic Youth berjalan di http://localhost:${PORT}`);
     console.log(`📋 Admin panel tersedia di http://localhost:${PORT}/admin`);
 });

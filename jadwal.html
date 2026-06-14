@@ -1,696 +1,892 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Lengkap - ROHIS SMANSA</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Kegiatan — RUS Islamic Youth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── REALTIME PRAYER WIDGET ── */
+    .prayer-hero {
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 50%, #064e3b 100%);
+      padding: 140px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prayer-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(251, 191, 36, .12) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, rgba(16, 185, 129, .12) 0%, transparent 50%);
+    }
+
+    .prayer-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Current time + next prayer big display */
+    .prayer-now {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .clock-display {}
+
+    .clock-time {
+      font-family: 'Amiri', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: white;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .clock-date {
+      color: rgba(255, 255, 255, .6);
+      font-size: 1rem;
+      margin-top: .5rem;
+    }
+
+    .clock-hijri {
+      color: var(--gold-300);
+      font-size: .9rem;
+      margin-top: .25rem;
+      font-family: 'Amiri', serif;
+    }
+
+    .next-prayer-card {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .15);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .next-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--gold-300);
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+
+    .next-name {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .next-time {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      margin-top: .25rem;
+    }
+
+    .next-countdown {
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .6);
+      margin-top: .5rem;
+    }
+
+    .countdown-val {
+      color: white;
+      font-weight: 700;
+    }
+
+    /* Prayer times grid */
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: .75rem;
+    }
+
+    .prayer-item {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 14px;
+      padding: 1rem .75rem;
+      text-align: center;
+      transition: all .3s;
+    }
+
+    .prayer-item.active {
+      background: rgba(16, 185, 129, .25);
+      border-color: var(--green-400);
+      box-shadow: 0 0 20px rgba(16, 185, 129, .3);
+    }
+
+    .prayer-item.passed {
+      opacity: .5;
+    }
+
+    .prayer-item-icon {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, .5);
+      margin-bottom: .5rem;
+    }
+
+    .prayer-item.active .prayer-item-icon {
+      color: var(--green-400);
+    }
+
+    .prayer-item-name {
+      font-size: .78rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .6);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .prayer-item.active .prayer-item-name {
+      color: var(--green-300);
+    }
+
+    .prayer-item-time {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: white;
+      margin-top: .25rem;
+    }
+
+    .prayer-item.active .prayer-item-time {
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    /* Location + refresh */
+    .prayer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+    }
+
+    .prayer-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, .55);
+      font-size: .84rem;
+    }
+
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: transparent;
+      color: rgba(255, 255, 255, .7);
+      font-size: .78rem;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-refresh:hover {
+      background: rgba(255, 255, 255, .1);
+      color: white;
+    }
+
+    .btn-refresh.spinning i {
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255, 255, 255, .08) 25%, rgba(255, 255, 255, .15) 50%, rgba(255, 255, 255, .08) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    /* Monthly prayer schedule table */
+    .schedule-section {
+      background: var(--slate-50);
+      padding: 60px 0;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: .5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--slate-200);
+      background: white;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--green-400);
+      color: var(--green-700);
+    }
+
+    .tab-btn.active {
+      background: var(--green-700);
+      color: white;
+      border-color: var(--green-700);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .schedule-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+      overflow: hidden;
+    }
+
+    .schedule-card-head {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .schedule-card-head h3 {
+      font-size: 1.1rem;
+      color: var(--green-900);
+    }
+
+    .location-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .8rem;
+      color: var(--slate-500);
+    }
+
+    .prayer-sched-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .prayer-sched-table thead tr {
+      background: var(--green-800);
+    }
+
+    .prayer-sched-table th {
+      padding: 11px 14px;
+      color: white;
+      font-size: .78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .prayer-sched-table th:first-child {
+      text-align: left;
+    }
+
+    .prayer-sched-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--slate-50);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    .prayer-sched-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .prayer-sched-table tr.today-row td {
+      background: var(--green-50);
+      color: var(--green-800);
+      font-weight: 700;
+    }
+
+    .prayer-sched-table tr.today-row td:first-child::after {
+      content: ' ◀ Hari ini';
+      font-size: .72rem;
+      color: var(--green-600);
+      font-weight: 700;
+    }
+
+    .prayer-sched-table tr:hover td {
+      background: var(--slate-50);
+    }
+
+    .prayer-sched-table tr.today-row:hover td {
+      background: #c6f7e2;
+    }
+
+    /* Rohis Activities */
+    .activities-section {
+      background: white;
+      padding: 60px 0;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .activity-card {
+      border-radius: 18px;
+      padding: 1.5rem;
+      border: 1.5px solid var(--slate-100);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+      transition: all .3s;
+      background: white;
+    }
+
+    .activity-card:hover {
+      border-color: var(--green-200, #a7f3d0);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, .12);
+      transform: translateY(-4px);
+    }
+
+    .activity-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--green-100);
+      color: var(--green-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .activity-card h3 {
+      font-size: 1rem;
+      color: var(--slate-900);
+      margin-bottom: .75rem;
+    }
+
+    .activity-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .activity-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .83rem;
+      color: var(--slate-500);
+    }
+
+    .activity-meta-item i {
+      color: var(--green-500);
+      width: 14px;
+    }
+
+    .activity-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: .72rem;
+      font-weight: 700;
+      margin-top: .75rem;
+    }
+
+    .badge-rutin {
+      background: var(--green-100);
+      color: var(--green-700);
+    }
+
+    .badge-bulanan {
+      background: var(--gold-100);
+      color: var(--gold-600);
+    }
+
+    .badge-ramadan {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    @media (max-width: 768px) {
+      .prayer-now {
+        grid-template-columns: 1fr;
+      }
+
+      .next-prayer-card {
+        display: none;
+      }
+
+      .prayer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .activity-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .prayer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <i class="fas fa-mosque"></i>
-                <h1>ROHIS SMANSA</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
-                    <li><a href="tata-cara.html"><i class="fas fa-book-quran"></i> Tata Cara</a></li>
-                    <li><a href="jadwal.html" class="active"><i class="fas fa-clock"></i> Jadwal</a></li>
-                    <li><a href="daftar.html"><i class="fas fa-user-plus"></i> Daftar</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-mosque"></i></div>
+        RUS Islamic Youth
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="tata-cara.html" class="nav-link">Tata Cara</a>
+        <a href="jadwal.html" class="nav-link active">Jadwal</a>
+        <a href="daftar.html" class="nav-link nav-cta">Daftar</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- ═══ PRAYER TIME HERO ═══ -->
+  <div class="prayer-hero">
+    <div class="container prayer-hero-inner">
+
+      <div class="breadcrumb" style="margin-bottom:1.5rem">
+        <a href="index.html" style="color:rgba(255,255,255,.5)">Beranda</a>
+        <i class="fas fa-chevron-right" style="color:rgba(255,255,255,.3);font-size:.65rem"></i>
+        <span style="color:rgba(255,255,255,.7)">Jadwal</span>
+      </div>
+
+      <div class="prayer-now">
+        <div class="clock-display">
+          <div class="clock-time" id="clockTime">00:00:00</div>
+          <div class="clock-date" id="clockDate">—</div>
+          <div class="clock-hijri" id="clockHijri">—</div>
         </div>
-    </header>
-
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1><i class="fas fa-calendar-alt"></i> Jadwal Lengkap</h1>
-            <p>Jadwal Sholat, Imsak, dan Kegiatan Rohis sepanjang tahun</p>
+        <div class="next-prayer-card">
+          <div class="next-label">Sholat Berikutnya</div>
+          <div class="next-name" id="nextPrayerName">—</div>
+          <div class="next-time" id="nextPrayerTime">—</div>
+          <div class="next-countdown">dalam <span class="countdown-val" id="nextCountdown">—</span></div>
         </div>
-    </section>
+      </div>
 
-    <!-- Monthly Schedule -->
-    <section class="jadwal-lengkap">
-        <div class="container">
-            <div class="month-selector">
-                <button class="month-btn active" data-month="februari">Februari 2026</button>
-                <button class="month-btn" data-month="maret">Maret 2026</button>
-                <button class="month-btn" data-month="april">April 2026</button>
-            </div>
-
-            <!-- February 2026 -->
-            <div class="month-schedule active" id="februari">
-                <h2><i class="fas fa-calendar-week"></i> Jadwal Sholat Februari 2026</h2>
-                <p class="lokasi"><i class="fas fa-map-marker"></i> Jakarta, Indonesia</p>
-                
-                <div class="jadwal-table-wrapper">
-                    <table class="jadwal-table">
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Imsak</th>
-                                <th>Subuh</th>
-                                <th>Dzuhur</th>
-                                <th>Ashar</th>
-                                <th>Maghrib</th>
-                                <th>Isya</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:11</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>2 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:11</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>3 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:10</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>4 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:10</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>5 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:10</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>6 Feb</td>
-                                <td>04:16</td>
-                                <td>04:26</td>
-                                <td>12:02</td>
-                                <td>15:09</td>
-                                <td>18:19</td>
-                                <td>19:31</td>
-                            </tr>
-                            <tr>
-                                <td>7 Feb</td>
-                                <td>04:15</td>
-                                <td>04:25</td>
-                                <td>12:02</td>
-                                <td>15:09</td>
-                                <td>18:19</td>
-                                <td>19:32</td>
-                            </tr>
-                            <tr>
-                                <td>8 Feb</td>
-                                <td>04:15</td>
-                                <td>04:25</td>
-                                <td>12:02</td>
-                                <td>15:08</td>
-                                <td>18:19</td>
-                                <td>19:32</td>
-                            </tr>
-                            <tr>
-                                <td>9 Feb</td>
-                                <td>04:15</td>
-                                <td>04:25</td>
-                                <td>12:02</td>
-                                <td>15:08</td>
-                                <td>18:19</td>
-                                <td>19:32</td>
-                            </tr>
-                            <tr>
-                                <td>10 Feb</td>
-                                <td>04:15</td>
-                                <td>04:25</td>
-                                <td>12:02</td>
-                                <td>15:07</td>
-                                <td>18:20</td>
-                                <td>19:32</td>
-                            </tr>
-                            <tr>
-                                <td>11 Feb</td>
-                                <td>04:15</td>
-                                <td>04:25</td>
-                                <td>12:02</td>
-                                <td>15:07</td>
-                                <td>18:20</td>
-                                <td>19:32</td>
-                            </tr>
-                            <tr>
-                                <td>12 Feb</td>
-                                <td>04:14</td>
-                                <td>04:24</td>
-                                <td>12:01</td>
-                                <td>15:06</td>
-                                <td>18:20</td>
-                                <td>19:33</td>
-                            </tr>
-                            <tr>
-                                <td>13 Feb</td>
-                                <td>04:14</td>
-                                <td>04:24</td>
-                                <td>12:01</td>
-                                <td>15:05</td>
-                                <td>18:20</td>
-                                <td>19:33</td>
-                            </tr>
-                            <tr>
-                                <td>14 Feb</td>
-                                <td>04:14</td>
-                                <td>04:24</td>
-                                <td>12:01</td>
-                                <td>15:05</td>
-                                <td>18:20</td>
-                                <td>19:33</td>
-                            </tr>
-                            <tr>
-                                <td>15 Feb</td>
-                                <td>04:13</td>
-                                <td>04:23</td>
-                                <td>12:01</td>
-                                <td>15:04</td>
-                                <td>18:20</td>
-                                <td>19:33</td>
-                            </tr>
-                            <tr>
-                                <td>16 Feb</td>
-                                <td>04:13</td>
-                                <td>04:23</td>
-                                <td>12:01</td>
-                                <td>15:03</td>
-                                <td>18:20</td>
-                                <td>19:34</td>
-                            </tr>
-                            <tr>
-                                <td>17 Feb</td>
-                                <td>04:12</td>
-                                <td>04:22</td>
-                                <td>12:00</td>
-                                <td>15:03</td>
-                                <td>18:21</td>
-                                <td>19:34</td>
-                            </tr>
-                            <tr>
-                                <td>18 Feb</td>
-                                <td>04:12</td>
-                                <td>04:22</td>
-                                <td>12:00</td>
-                                <td>15:02</td>
-                                <td>18:21</td>
-                                <td>19:34</td>
-                            </tr>
-                            <tr>
-                                <td>19 Feb</td>
-                                <td>04:11</td>
-                                <td>04:21</td>
-                                <td>12:00</td>
-                                <td>15:01</td>
-                                <td>18:21</td>
-                                <td>19:35</td>
-                            </tr>
-                            <tr>
-                                <td>20 Feb</td>
-                                <td>04:11</td>
-                                <td>04:21</td>
-                                <td>11:59</td>
-                                <td>15:00</td>
-                                <td>18:21</td>
-                                <td>19:35</td>
-                            </tr>
-                            <tr>
-                                <td>21 Feb</td>
-                                <td>04:10</td>
-                                <td>04:20</td>
-                                <td>11:59</td>
-                                <td>14:59</td>
-                                <td>18:21</td>
-                                <td>19:35</td>
-                            </tr>
-                            <tr>
-                                <td>22 Feb</td>
-                                <td>04:10</td>
-                                <td>04:20</td>
-                                <td>11:59</td>
-                                <td>14:58</td>
-                                <td>18:21</td>
-                                <td>19:36</td>
-                            </tr>
-                            <tr>
-                                <td>23 Feb</td>
-                                <td>04:09</td>
-                                <td>04:19</td>
-                                <td>11:58</td>
-                                <td>14:57</td>
-                                <td>18:22</td>
-                                <td>19:36</td>
-                            </tr>
-                            <tr>
-                                <td>24 Feb</td>
-                                <td>04:09</td>
-                                <td>04:19</td>
-                                <td>11:58</td>
-                                <td>14:56</td>
-                                <td>18:22</td>
-                                <td>19:36</td>
-                            </tr>
-                            <tr>
-                                <td>25 Feb</td>
-                                <td>04:08</td>
-                                <td>04:18</td>
-                                <td>11:57</td>
-                                <td>14:55</td>
-                                <td>18:22</td>
-                                <td>19:37</td>
-                            </tr>
-                            <tr>
-                                <td>26 Feb</td>
-                                <td>04:07</td>
-                                <td>04:17</td>
-                                <td>11:57</td>
-                                <td>14:54</td>
-                                <td>18:22</td>
-                                <td>19:37</td>
-                            </tr>
-                            <tr>
-                                <td>27 Feb</td>
-                                <td>04:07</td>
-                                <td>04:17</td>
-                                <td>11:56</td>
-                                <td>14:53</td>
-                                <td>18:22</td>
-                                <td>19:37</td>
-                            </tr>
-                            <tr>
-                                <td>28 Feb</td>
-                                <td>04:06</td>
-                                <td>04:16</td>
-                                <td>11:56</td>
-                                <td>14:52</td>
-                                <td>18:22</td>
-                                <td>19:38</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Maret 2026 -->
-            <div class="month-schedule" id="maret">
-                <h2><i class="fas fa-calendar-week"></i> Jadwal Sholat Maret 2026</h2>
-                <p class="lokasi"><i class="fas fa-map-marker"></i> Jakarta, Indonesia</p>
-                <p class="catatan-khusus"><i class="fas fa-star"></i> Ramadan 2026 Dimulai!</p>
-                
-                <div class="jadwal-table-wrapper">
-                    <table class="jadwal-table">
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Imsak</th>
-                                <th>Subuh</th>
-                                <th>Dzuhur</th>
-                                <th>Ashar</th>
-                                <th>Maghrib</th>
-                                <th>Isya</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="ramadan">
-                                <td>1 Mar</td>
-                                <td>04:05</td>
-                                <td>04:15</td>
-                                <td>11:55</td>
-                                <td>14:51</td>
-                                <td>18:22</td>
-                                <td>19:38</td>
-                            </tr>
-                            <tr class="ramadan">
-                                <td>2 Mar</td>
-                                <td>04:04</td>
-                                <td>04:14</td>
-                                <td>11:55</td>
-                                <td>14:50</td>
-                                <td>18:22</td>
-                                <td>19:38</td>
-                            </tr>
-                            <tr>
-                                <td>3 Mar</td>
-                                <td>04:04</td>
-                                <td>04:14</td>
-                                <td>11:54</td>
-                                <td>14:49</td>
-                                <td>18:22</td>
-                                <td>19:39</td>
-                            </tr>
-                            <tr>
-                                <td>4 Mar</td>
-                                <td>04:03</td>
-                                <td>04:13</td>
-                                <td>11:54</td>
-                                <td>14:48</td>
-                                <td>18:22</td>
-                                <td>19:39</td>
-                            </tr>
-                            <tr>
-                                <td>5 Mar</td>
-                                <td>04:02</td>
-                                <td>04:12</td>
-                                <td>11:53</td>
-                                <td>14:47</td>
-                                <td>18:22</td>
-                                <td>19:39</td>
-                            </tr>
-                            <tr>
-                                <td>6 Mar</td>
-                                <td>04:01</td>
-                                <td>04:11</td>
-                                <td>11:53</td>
-                                <td>14:45</td>
-                                <td>18:22</td>
-                                <td>19:40</td>
-                            </tr>
-                            <tr>
-                                <td>7 Mar</td>
-                                <td>04:00</td>
-                                <td>04:10</td>
-                                <td>11:52</td>
-                                <td>14:44</td>
-                                <td>18:22</td>
-                                <td>19:40</td>
-                            </tr>
-                            <tr>
-                                <td>8 Mar</td>
-                                <td>03:59</td>
-                                <td>04:09</td>
-                                <td>11:52</td>
-                                <td>14:43</td>
-                                <td>18:22</td>
-                                <td>19:40</td>
-                            </tr>
-                            <tr>
-                                <td>9 Mar</td>
-                                <td>03:58</td>
-                                <td>04:08</td>
-                                <td>11:51</td>
-                                <td>14:42</td>
-                                <td>18:22</td>
-                                <td>19:41</td>
-                            </tr>
-                            <tr>
-                                <td>10 Mar</td>
-                                <td>03:57</td>
-                                <td>04:07</td>
-                                <td>11:51</td>
-                                <td>14:41</td>
-                                <td>18:22</td>
-                                <td>19:41</td>
-                            </tr>
-                            <tr>
-                                <td>15 Mar</td>
-                                <td>03:52</td>
-                                <td>04:02</td>
-                                <td>11:48</td>
-                                <td>14:35</td>
-                                <td>18:22</td>
-                                <td>19:43</td>
-                            </tr>
-                            <tr>
-                                <td>20 Mar</td>
-                                <td>03:46</td>
-                                <td>03:56</td>
-                                <td>11:45</td>
-                                <td>14:29</td>
-                                <td>18:22</td>
-                                <td>19:45</td>
-                            </tr>
-                            <tr>
-                                <td>25 Mar</td>
-                                <td>03:40</td>
-                                <td>03:50</td>
-                                <td>11:42</td>
-                                <td>14:23</td>
-                                <td>18:22</td>
-                                <td>19:47</td>
-                            </tr>
-                            <tr>
-                                <td>31 Mar</td>
-                                <td>03:33</td>
-                                <td>03:43</td>
-                                <td>11:39</td>
-                                <td>14:17</td>
-                                <td>18:21</td>
-                                <td>19:49</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- April 2026 -->
-            <div class="month-schedule" id="april">
-                <h2><i class="fas fa-calendar-week"></i> Jadwal Sholat April 2026</h2>
-                <p class="lokasi"><i class="fas fa-map-marker"></i> Jakarta, Indonesia</p>
-                
-                <div class="jadwal-table-wrapper">
-                    <table class="jadwal-table">
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Imsak</th>
-                                <th>Subuh</th>
-                                <th>Dzuhur</th>
-                                <th>Ashar</th>
-                                <th>Maghrib</th>
-                                <th>Isya</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1 Apr</td>
-                                <td>03:31</td>
-                                <td>03:41</td>
-                                <td>11:38</td>
-                                <td>14:15</td>
-                                <td>18:21</td>
-                                <td>19:49</td>
-                            </tr>
-                            <tr>
-                                <td>5 Apr</td>
-                                <td>03:26</td>
-                                <td>03:36</td>
-                                <td>11:36</td>
-                                <td>14:10</td>
-                                <td>18:21</td>
-                                <td>19:51</td>
-                            </tr>
-                            <tr>
-                                <td>10 Apr</td>
-                                <td>03:21</td>
-                                <td>03:31</td>
-                                <td>11:33</td>
-                                <td>14:05</td>
-                                <td>18:21</td>
-                                <td>19:53</td>
-                            </tr>
-                            <tr>
-                                <td>15 Apr</td>
-                                <td>03:16</td>
-                                <td>03:26</td>
-                                <td>11:31</td>
-                                <td>14:01</td>
-                                <td>18:21</td>
-                                <td>19:54</td>
-                            </tr>
-                            <tr>
-                                <td>20 Apr</td>
-                                <td>03:12</td>
-                                <td>03:22</td>
-                                <td>11:29</td>
-                                <td>13:56</td>
-                                <td>18:21</td>
-                                <td>19:56</td>
-                            </tr>
-                            <tr>
-                                <td>25 Apr</td>
-                                <td>03:08</td>
-                                <td>03:18</td>
-                                <td>11:27</td>
-                                <td>13:52</td>
-                                <td>18:21</td>
-                                <td>19:57</td>
-                            </tr>
-                            <tr>
-                                <td>30 Apr</td>
-                                <td>03:05</td>
-                                <td>03:15</td>
-                                <td>11:25</td>
-                                <td>13:48</td>
-                                <td>18:21</td>
-                                <td>19:59</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+      <!-- Prayer times row -->
+      <div class="prayer-grid" id="prayerGrid">
+        <!-- Skeleton loading -->
+        <div class="prayer-item" id="pi-imsak">
+          <div class="prayer-item-icon"><i class="fas fa-moon"></i></div>
+          <div class="prayer-item-name">Imsak</div>
+          <div class="prayer-item-time" id="pt-imsak">—:—</div>
         </div>
-    </section>
-
-    <!-- Kegiatan Rohis -->
-    <section class="keg-rohis">
-        <div class="container">
-            <h2><i class="fas fa-calendar-check"></i> Kegiatan Rohis SMANSA</h2>
-            
-            <div class="keg-grid">
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-mosque"></i>
-                        <h3>Salat Duha</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Setiap Hari Minggu</p>
-                        <p><i class="fas fa-time"></i> Pukul 06:00 - 07:00 WIB</p>
-                        <p><i class="fas fa-map-pin"></i> Masjid School</p>
-                    </div>
-                </div>
-
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-quran"></i>
-                        <h3>Pengajian Umum</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Setiap Hari Jum'at</p>
-                        <p><i class="fas fa-time"></i> Pukul 15:30 - 16:30 WIB</p>
-                        <p><i class="fas fa-map-pin"></i> Masjid School</p>
-                    </div>
-                </div>
-
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-book-open"></i>
-                        <h3>Kajian Kitab</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Setiap Hari Sabtu</p>
-                        <p><i class="fas fa-time"></i> Pukul 09:00 - 11:00 WIB</p>
-                        <p><i class="fas fa-map-pin"></i> Masjid School</p>
-                    </div>
-                </div>
-
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-users"></i>
-                        <h3>Latihan Pidato</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Setiap Hari Senin</p>
-                        <p><i class="fas fa-time"></i> Pukul 15:00 - 16:30 WIB</p>
-                        <p><i class="fas fa-map-pin"></i> Ruang Meeting</p>
-                    </div>
-                </div>
-
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-hands-helping"></i>
-                        <h3>Bakti Sosial</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Bulanan</p>
-                        <p><i class="fas fa-time"></i> Sesuai Jadwal</p>
-                        <p><i class="fas fa-map-pin"></i> Lokasi Berubah</p>
-                    </div>
-                </div>
-
-                <div class="keg-card">
-                    <div class="keg-header">
-                        <i class="fas fa-star-and-crescent"></i>
-                        <h3>Ramadan Camp</h3>
-                    </div>
-                    <div class="keg-body">
-                        <p><i class="fas fa-clock"></i> Bulan Ramadan</p>
-                        <p><i class="fas fa-time"></i> Malam Hari</p>
-                        <p><i class="fas fa-map-pin"></i> Masjid School</p>
-                    </div>
-                </div>
-            </div>
+        <div class="prayer-item" id="pi-fajr">
+          <div class="prayer-item-icon"><i class="fas fa-star-and-crescent"></i></div>
+          <div class="prayer-item-name">Subuh</div>
+          <div class="prayer-item-time" id="pt-fajr">—:—</div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>ROHIS SMANSA</h3>
-                    <p>Rohani Islam SMANSA siap membimbing Anda dalam menuntut ilmu agama Islam.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Link Cepat</h4>
-                    <ul>
-                        <li><a href="index.html">Beranda</a></li>
-                        <li><a href="tata-cara.html">Tata Cara</a></li>
-                        <li><a href="jadwal.html">Jadwal</a></li>
-                        <li><a href="daftar.html">Daftar</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Rohis SMANSA. All rights reserved.</p>
-            </div>
+        <div class="prayer-item" id="pi-dhuhr">
+          <div class="prayer-item-icon"><i class="fas fa-sun"></i></div>
+          <div class="prayer-item-name">Dzuhur</div>
+          <div class="prayer-item-time" id="pt-dhuhr">—:—</div>
         </div>
-    </footer>
+        <div class="prayer-item" id="pi-asr">
+          <div class="prayer-item-icon"><i class="fas fa-cloud-sun"></i></div>
+          <div class="prayer-item-name">Ashar</div>
+          <div class="prayer-item-time" id="pt-asr">—:—</div>
+        </div>
+        <div class="prayer-item" id="pi-maghrib">
+          <div class="prayer-item-icon"><i class="fas fa-cloud"></i></div>
+          <div class="prayer-item-name">Maghrib</div>
+          <div class="prayer-item-time" id="pt-maghrib">—:—</div>
+        </div>
+        <div class="prayer-item" id="pi-isha">
+          <div class="prayer-item-icon"><i class="fas fa-moon"></i></div>
+          <div class="prayer-item-name">Isya</div>
+          <div class="prayer-item-time" id="pt-isha">—:—</div>
+        </div>
+      </div>
 
-    <script>
-        // Month selector
-        const monthBtns = document.querySelectorAll('.month-btn');
-        const monthSchedules = document.querySelectorAll('.month-schedule');
+      <div class="prayer-meta">
+        <div class="prayer-location">
+          <i class="fas fa-map-marker-alt" style="color:var(--gold-300)"></i>
+          <span id="locationName">Kudus, Jawa Tengah</span>
+        </div>
+        <button class="btn-refresh" id="btnRefresh" onclick="loadPrayerTimes()">
+          <i class="fas fa-sync-alt"></i> Perbarui
+        </button>
+      </div>
 
-        monthBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                monthBtns.forEach(b => b.classList.remove('active'));
-                monthSchedules.forEach(s => s.classList.remove('active'));
-                
-                btn.classList.add('active');
-                document.getElementById(btn.dataset.month).classList.add('active');
-            });
-        });
+    </div>
+  </div>
 
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-    </script>
+  <!-- ═══ MONTHLY SCHEDULE ═══ -->
+  <section class="schedule-section">
+    <div class="container">
+      <div style="margin-bottom:2rem">
+        <p class="eyebrow reveal">Jadwal Sholat Bulanan</p>
+        <h2 class="section-title reveal stagger-1">Waktu Sholat<br>Bulan Ini</h2>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-month="0">Bulan Ini</button>
+        <button class="tab-btn" data-month="1">Bulan Depan</button>
+      </div>
+
+      <div class="schedule-card reveal">
+        <div class="schedule-card-head">
+          <h3 id="scheduleTitle">Jadwal Sholat</h3>
+          <div class="location-tag"><i class="fas fa-map-marker-alt"></i><span>Kudus, Jawa Tengah</span></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="prayer-sched-table" id="scheduleTable">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Imsak</th>
+                <th>Subuh</th>
+                <th>Dzuhur</th>
+                <th>Ashar</th>
+                <th>Maghrib</th>
+                <th>Isya</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:2rem;color:var(--slate-400)"><i
+                    class="fas fa-spinner fa-spin"></i> Memuat jadwal...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ROHIS ACTIVITIES ═══ -->
+  <section class="activities-section">
+    <div class="container">
+      <div style="margin-bottom:2rem">
+        <p class="eyebrow reveal">Agenda</p>
+        <h2 class="section-title reveal stagger-1">Kegiatan Rutin Rohis</h2>
+        <p class="section-lead reveal stagger-2">Program mingguan & bulanan yang menanti partisipasi aktifmu.</p>
+      </div>
+
+      <div class="activity-grid" id="activityGrid">
+        <!-- loaded by JS -->
+      </div>
+
+      <div style="text-align:center;margin-top:2.5rem">
+        <a href="daftar.html" class="btn btn-primary reveal">
+          <i class="fas fa-user-plus"></i> Bergabung & Ikut Kegiatan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 RUS Islamic Youth. Semua hak dilindungi.</p>
+      <div style="display:flex;gap:.75rem">
+        <a href="index.html" class="btn btn-outline-dark" style="padding:8px 18px;font-size:.82rem">← Beranda</a>
+        <a href="daftar.html" class="btn btn-primary" style="padding:8px 18px;font-size:.82rem">Daftar Sekarang</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // ── CONFIG ──
+    // Koordinat Kudus, Jawa Tengah
+    const LAT = -6.8015;
+    const LNG = 110.9213;
+    const CITY = 'Kudus, Jawa Tengah';
+
+    // AlAdhan API
+    const PRAYER_API = `https://api.aladhan.com/v1/calendar`;
+
+    let todayPrayers = null;
+
+    // ── LIVE CLOCK ──
+    const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabi\'ul Awal', 'Rabi\'ul Akhir', 'Jumadal Ula', 'Jumadal Akhirah', 'Rajab', 'Sya\'ban', 'Ramadan', 'Syawal', 'Dzulqa\'dah', 'Dzulhijjah'];
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clockTime').textContent = `${h}:${m}:${s}`;
+      document.getElementById('clockDate').textContent =
+        `${DAYS_ID[now.getDay()]}, ${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
+
+      if (todayPrayers) updatePrayerStatus(now);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ── LOAD PRAYER TIMES ──
+    async function loadPrayerTimes() {
+      const btn = document.getElementById('btnRefresh');
+      btn.classList.add('spinning');
+
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const year = now.getFullYear();
+
+      try {
+        const url = `${PRAYER_API}/${year}/${month}?latitude=${LAT}&longitude=${LNG}&method=11&adjustment=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.code === 200) {
+          const today = now.getDate();
+          todayPrayers = data.data[today - 1].timings;
+
+          // Display today
+          renderTodayPrayers(todayPrayers, data.data[today - 1].date.hijri);
+
+          // Render monthly table
+          renderMonthTable(data.data, now, 0);
+        }
+      } catch (err) {
+        // Fallback to static data for Kudus
+        const fallback = {
+          Imsak: '04:05', Fajr: '04:15', Dhuhr: '11:42',
+          Asr: '14:58', Maghrib: '17:45', Isha: '19:00'
+        };
+        todayPrayers = fallback;
+        renderTodayPrayers(fallback, null);
+      }
+      btn.classList.remove('spinning');
+    }
+
+    function renderTodayPrayers(t, hijri) {
+      const map = { imsak: t.Imsak, fajr: t.Fajr, dhuhr: t.Dhuhr, asr: t.Asr, maghrib: t.Maghrib, isha: t.Isha };
+      for (const [key, val] of Object.entries(map)) {
+        const el = document.getElementById(`pt-${key}`);
+        if (el) el.textContent = val ? val.substring(0, 5) : '—';
+      }
+
+      if (hijri) {
+        document.getElementById('clockHijri').textContent =
+          `${hijri.day} ${HIJRI_MONTHS[parseInt(hijri.month.number) - 1]} ${hijri.year} H`;
+      }
+
+      updatePrayerStatus(new Date());
+
+      // Animate in
+      anime({ targets: '.prayer-item', opacity: [0, 1], translateY: [20, 0], duration: 600, delay: anime.stagger(80), easing: 'easeOutExpo' });
+    }
+
+    function timeToMinutes(timeStr) {
+      if (!timeStr) return 0;
+      const [h, m] = timeStr.substring(0, 5).split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    const PRAYER_ORDER = [
+      { key: 'imsak', name: 'Imsak', apiKey: 'Imsak' },
+      { key: 'fajr', name: 'Subuh', apiKey: 'Fajr' },
+      { key: 'dhuhr', name: 'Dzuhur', apiKey: 'Dhuhr' },
+      { key: 'asr', name: 'Ashar', apiKey: 'Asr' },
+      { key: 'maghrib', name: 'Maghrib', apiKey: 'Maghrib' },
+      { key: 'isha', name: 'Isya', apiKey: 'Isha' },
+    ];
+
+    function updatePrayerStatus(now) {
+      if (!todayPrayers) return;
+
+      const curMin = now.getHours() * 60 + now.getMinutes();
+
+      // Find current and next prayer
+      let activeIdx = -1;
+      let nextIdx = -1;
+
+      PRAYER_ORDER.forEach((p, i) => {
+        const pMin = timeToMinutes(todayPrayers[p.apiKey]);
+        document.getElementById(`pi-${p.key}`)?.classList.remove('active', 'passed');
+        if (pMin <= curMin) {
+          activeIdx = i;
+        }
+      });
+
+      nextIdx = activeIdx + 1;
+      if (nextIdx >= PRAYER_ORDER.length) nextIdx = 0;
+
+      // Mark active (current)
+      if (activeIdx >= 0) {
+        document.getElementById(`pi-${PRAYER_ORDER[activeIdx].key}`)?.classList.add('active');
+      }
+      // Mark passed
+      for (let i = 0; i < activeIdx; i++) {
+        document.getElementById(`pi-${PRAYER_ORDER[i].key}`)?.classList.add('passed');
+      }
+
+      // Next prayer countdown
+      if (nextIdx < PRAYER_ORDER.length) {
+        const np = PRAYER_ORDER[nextIdx];
+        const npTime = todayPrayers[np.apiKey];
+        const npMin = timeToMinutes(npTime);
+        let diff = npMin - curMin;
+        if (diff < 0) diff += 1440;
+
+        const hours = Math.floor(diff / 60);
+        const mins = diff % 60;
+
+        document.getElementById('nextPrayerName').textContent = np.name;
+        document.getElementById('nextPrayerTime').textContent = npTime ? npTime.substring(0, 5) : '—';
+        document.getElementById('nextCountdown').textContent = hours > 0 ? `${hours}j ${mins}m` : `${mins} menit`;
+      }
+    }
+
+    // ── MONTHLY TABLE ──
+    let monthData = {};
+
+    async function loadMonthTable(offset) {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      const month = target.getMonth() + 1;
+      const year = target.getFullYear();
+
+      document.getElementById('scheduleTitle').textContent =
+        `Jadwal Sholat ${MONTHS_ID[target.getMonth()]} ${year}`;
+
+      const cacheKey = `${year}-${month}`;
+      if (monthData[cacheKey]) { renderMonthTable(monthData[cacheKey], now, offset); return; }
+
+      document.getElementById('scheduleBody').innerHTML =
+        '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--slate-400)"><i class="fas fa-spinner fa-spin"></i> Memuat...</td></tr>';
+
+      try {
+        const url = `${PRAYER_API}/${year}/${month}?latitude=${LAT}&longitude=${LNG}&method=11&adjustment=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.code === 200) {
+          monthData[cacheKey] = data.data;
+          renderMonthTable(data.data, now, offset);
+        }
+      } catch {
+        document.getElementById('scheduleBody').innerHTML =
+          '<tr><td colspan="7" style="text-align:center;padding:2rem;color:#ef4444">Gagal memuat. Periksa koneksi.</td></tr>';
+      }
+    }
+
+    function renderMonthTable(days, now, offset) {
+      const todayDate = now.getDate();
+      const body = document.getElementById('scheduleBody');
+
+      body.innerHTML = days.map(day => {
+        const d = parseInt(day.date.gregorian.day);
+        const t = day.timings;
+        const isToday = offset === 0 && d === todayDate;
+        return `<tr class="${isToday ? 'today-row' : ''}">
+      <td>${d} ${day.date.gregorian.month.en.substring(0, 3)}</td>
+      <td>${t.Imsak?.substring(0, 5) || '—'}</td>
+      <td>${t.Fajr?.substring(0, 5) || '—'}</td>
+      <td>${t.Dhuhr?.substring(0, 5) || '—'}</td>
+      <td>${t.Asr?.substring(0, 5) || '—'}</td>
+      <td>${t.Maghrib?.substring(0, 5) || '—'}</td>
+      <td>${t.Isha?.substring(0, 5) || '—'}</td>
+    </tr>`;
+      }).join('');
+
+      // Scroll to today
+      setTimeout(() => {
+        const todayRow = body.querySelector('.today-row');
+        if (todayRow) todayRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 300);
+    }
+
+    // ── TAB BUTTONS ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadMonthTable(parseInt(btn.dataset.month));
+      });
+    });
+
+    // ── ROHIS ACTIVITIES ──
+    const ACTIVITIES = [
+      { icon: 'fas fa-sun', name: 'Sholat Duha Bersama', hari: 'Setiap Jumat', waktu: '06:30 – 07:00 WIB', lokasi: 'Masjid Raya SMK RUS', badge: 'badge-rutin', badgeText: 'Rutin' },
+      { icon: 'fas fa-quran', name: 'Kajian Rutin (KAMIS)', hari: 'Setiap Kamis', waktu: '15:30 – 17:00 WIB', lokasi: 'Ruang Sculpting', badge: 'badge-rutin', badgeText: 'Rutin' },
+      { icon: 'fas fa-book-open', name: 'Tahsin & Tahfidz', hari: 'Setiap Ahad', waktu: '08:00 – 10:00 WIB', lokasi: 'Ruang Kelas XI IPA 1', badge: 'badge-rutin', badgeText: 'Rutin' },
+      { icon: 'fas fa-users', name: 'Latihan Pidato/Muhadhoroh', hari: 'Setiap Senin', waktu: '15:00 – 16:30 WIB', lokasi: 'Ruang Meeting', badge: 'badge-rutin', badgeText: 'Rutin' },
+      { icon: 'fas fa-hands-holding-heart', name: 'Bakti Sosial', hari: 'Bulanan', waktu: 'Menyesuaikan Jadwal', lokasi: 'Lokasi Menyesuaikan', badge: 'badge-bulanan', badgeText: 'Bulanan' },
+      { icon: 'fas fa-star-and-crescent', name: 'Ramadan Camp (Mabit)', hari: 'Bulan Ramadan', waktu: 'Malam Hari', lokasi: 'Masjid Raya SMK RUS', badge: 'badge-ramadan', badgeText: 'Tahunan' },
+    ];
+
+    document.getElementById('activityGrid').innerHTML = ACTIVITIES.map((a, i) => `
+  <div class="activity-card reveal stagger-${Math.min(i + 1, 5)}">
+    <div class="activity-icon"><i class="${a.icon}"></i></div>
+    <h3>${a.name}</h3>
+    <div class="activity-meta">
+      <div class="activity-meta-item"><i class="fas fa-calendar"></i>${a.hari}</div>
+      <div class="activity-meta-item"><i class="fas fa-clock"></i>${a.waktu}</div>
+      <div class="activity-meta-item"><i class="fas fa-map-marker-alt"></i>${a.lokasi}</div>
+    </div>
+    <span class="activity-badge ${a.badge}">${a.badgeText}</span>
+  </div>
+`).join('');
+
+    // ── INIT ──
+    loadPrayerTimes();
+    loadMonthTable(0);
+
+    initReveal();
+  </script>
 </body>
+
 </html>

@@ -1,465 +1,1027 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar - ROHIS SMANSA</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .form-section {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-        }
-        
-        .form-section h3 {
-            color: var(--primary);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--primary);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #333;
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: 'Poppins', sans-serif;
-            transition: all 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
-            outline: none;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        
-        @media (max-width: 768px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .checkbox-group {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-        
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .checkbox-item:hover {
-            background: #e9ecef;
-        }
-        
-        .checkbox-item input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-        }
-        
-        .checkbox-item i {
-            color: var(--primary);
-        }
-        
-        .form-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
-        }
-        
-        .btn-submit,
-        .btn-reset {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .btn-submit {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .btn-submit:hover {
-            background: var(--primary-dark);
-        }
-        
-        .btn-reset {
-            background: #6c757d;
-            color: white;
-        }
-        
-        .btn-reset:hover {
-            background: #5a6268;
-        }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-        
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 500px;
-            text-align: center;
-            overflow: hidden;
-        }
-        
-        .modal-header {
-            background: var(--primary);
-            color: white;
-            padding: 30px;
-        }
-        
-        .modal-header i {
-            font-size: 4rem;
-            margin-bottom: 15px;
-        }
-        
-        .modal-header h2 {
-            font-family: 'Amiri', serif;
-        }
-        
-        .modal-body {
-            padding: 30px;
-        }
-        
-        .modal-body p {
-            color: #666;
-            margin-bottom: 15px;
-        }
-        
-        .wa-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #25D366;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 20px;
-            transition: all 0.3s;
-        }
-        
-        .wa-button:hover {
-            background: #128C7E;
-            transform: scale(1.05);
-        }
-        
-        .modal-footer {
-            padding: 20px;
-            border-top: 1px solid #eee;
-        }
-        
-        .btn-close {
-            background: #6c757d;
-            color: white;
-            padding: 10px 30px;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-        }
-        
-        .info-box {
-            background: #e8f5e9;
-            border-left: 4px solid var(--primary);
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 0 10px 10px 0;
-        }
-        
-        .info-box i {
-            color: var(--primary);
-            margin-right: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Anggota — RUS Islamic Youth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── DAFTAR PAGE EXTRAS ── */
+    .daftar-wrap {
+      background: var(--slate-50);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Progress Steps */
+    .progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 2.5rem;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .progress-step::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: calc(50% + 18px);
+      width: calc(100% - 36px);
+      height: 2px;
+      background: var(--slate-200);
+      z-index: 0;
+    }
+
+    .progress-step:last-child::after {
+      display: none;
+    }
+
+    .progress-step.done::after {
+      background: var(--green-400);
+    }
+
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--slate-200);
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .82rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      transition: all .3s;
+    }
+
+    .progress-step.active .step-circle {
+      background: var(--green-600);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, .2);
+    }
+
+    .progress-step.done .step-circle {
+      background: var(--green-500);
+      color: white;
+    }
+
+    .step-label {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--slate-400);
+      white-space: nowrap;
+    }
+
+    .progress-step.active .step-label {
+      color: var(--green-700);
+    }
+
+    .progress-connector {
+      width: 60px;
+      height: 2px;
+      background: var(--slate-200);
+      margin-bottom: 22px;
+      transition: background .4s;
+    }
+
+    .progress-connector.done {
+      background: var(--green-400);
+    }
+
+    /* Form Card */
+    .form-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .07), 0 1px 4px rgba(0, 0, 0, .04);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      background: linear-gradient(135deg, var(--green-700), var(--green-900));
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card-header::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .form-card-header h2 {
+      color: white;
+      font-size: 1.6rem;
+      margin-bottom: .25rem;
+    }
+
+    .form-card-header p {
+      color: rgba(255, 255, 255, .7);
+      font-size: .9rem;
+    }
+
+    .form-card-body {
+      padding: 2.5rem;
+    }
+
+    /* Field Groups */
+    .field-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .field-label .required {
+      color: #ef4444;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--slate-800);
+      background: var(--slate-50);
+      transition: all .25s;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--green-500);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, .1);
+    }
+
+    .field-input.error {
+      border-color: #ef4444;
+      background: #fff5f5;
+    }
+
+    .field-input.valid {
+      border-color: var(--green-400);
+      background: white;
+    }
+
+    .field-hint {
+      font-size: .78rem;
+      color: var(--slate-400);
+      margin-top: 5px;
+    }
+
+    .field-error {
+      font-size: .78rem;
+      color: #ef4444;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Gender radio cards */
+    .gender-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+
+    .gender-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all .25s;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--slate-50);
+    }
+
+    .gender-card:hover {
+      border-color: var(--green-400);
+      background: var(--green-50);
+    }
+
+    .gender-card.selected {
+      border-color: var(--green-500);
+      background: var(--green-50);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, .1);
+    }
+
+    .gender-card input[type=radio] {
+      display: none;
+    }
+
+    .gender-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .gender-icon.male {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .gender-icon.female {
+      background: #fce7f3;
+      color: #db2777;
+    }
+
+    .gender-card-text h4 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+
+    .gender-card-text p {
+      font-size: .78rem;
+      color: var(--slate-400);
+    }
+
+    /* Submit button */
+    .btn-daftar-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: white;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, .35);
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-daftar-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .15), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .btn-daftar-submit:hover::before {
+      opacity: 1;
+    }
+
+    .btn-daftar-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(16, 185, 129, .45);
+    }
+
+    .btn-daftar-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-daftar-submit.loading {
+      pointer-events: none;
+      opacity: .8;
+    }
+
+    .btn-daftar-submit .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, .4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+
+    .btn-daftar-submit.loading .btn-text {
+      display: none;
+    }
+
+    .btn-daftar-submit.loading .btn-icon {
+      display: none;
+    }
+
+    .btn-daftar-submit.loading .spinner {
+      display: block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Aside Info */
+    .why-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+      margin-bottom: 1.25rem;
+    }
+
+    .why-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1.25rem;
+      color: var(--green-900);
+    }
+
+    .why-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.1rem;
+    }
+
+    .why-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .why-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--green-100);
+      color: var(--green-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: .95rem;
+    }
+
+    .why-item h4 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 2px;
+    }
+
+    .why-item p {
+      font-size: .82rem;
+      color: var(--slate-500);
+      line-height: 1.5;
+    }
+
+    .wa-preview {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border-radius: 20px;
+      padding: 1.75rem;
+      color: white;
+      text-align: center;
+    }
+
+    .wa-preview i {
+      font-size: 2.5rem;
+      margin-bottom: .75rem;
+      display: block;
+    }
+
+    .wa-preview h4 {
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+
+    .wa-preview p {
+      font-size: .85rem;
+      opacity: .85;
+      line-height: 1.6;
+    }
+
+    /* Success Modal */
+    .success-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, .75);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-modal.open {
+      display: flex;
+    }
+
+    .success-box {
+      background: white;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      animation: pop-in .5s cubic-bezier(.34, 1.56, .64, 1);
+      box-shadow: 0 32px 64px rgba(0, 0, 0, .25);
+    }
+
+    @keyframes pop-in {
+      from {
+        opacity: 0;
+        transform: scale(.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .success-confetti {
+      background: linear-gradient(135deg, var(--green-700), var(--green-900));
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .success-confetti::before,
+    .success-confetti::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .success-confetti::before {
+      width: 200px;
+      height: 200px;
+      top: -60px;
+      right: -60px;
+    }
+
+    .success-confetti::after {
+      width: 140px;
+      height: 140px;
+      bottom: -40px;
+      left: -40px;
+    }
+
+    .success-check {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--gold-300);
+      margin: 0 auto 1.25rem;
+      animation: check-bounce .6s .3s cubic-bezier(.34, 1.56, .64, 1) both;
+    }
+
+    @keyframes check-bounce {
+      from {
+        transform: scale(0);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .success-confetti h2 {
+      color: white;
+      font-size: 1.8rem;
+      margin-bottom: .5rem;
+    }
+
+    .success-confetti p {
+      color: rgba(255, 255, 255, .75);
+      font-size: .95rem;
+    }
+
+    .success-body {
+      padding: 2rem;
+    }
+
+    .success-info {
+      background: var(--green-50);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-info p {
+      font-size: .88rem;
+      color: var(--green-800);
+      margin: .3rem 0;
+    }
+
+    .success-info strong {
+      color: var(--green-900);
+    }
+
+    .wa-join-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .3s;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, .35);
+      margin-bottom: .75rem;
+    }
+
+    .wa-join-btn:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+    }
+
+    .btn-close-success {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-close-success:hover {
+      background: var(--slate-50);
+    }
+
+    /* Daftar grid layout */
+    .daftar-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .daftar-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .daftar-aside {
+        order: -1;
+      }
+    }
+
+    .info-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 1rem 1.25rem;
+      background: #fffbeb;
+      border: 1px solid var(--gold-300);
+      border-radius: 12px;
+      font-size: .88rem;
+      color: var(--gold-600);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-alert i {
+      color: var(--gold-500);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
+
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <i class="fas fa-mosque"></i>
-                <h1>ROHIS SMANSA</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
-                    <li><a href="tata-cara.html"><i class="fas fa-book-quran"></i> Tata Cara</a></li>
-                    <li><a href="jadwal.html"><i class="fas fa-clock"></i> Jadwal</a></li>
-                    <li><a href="daftar.html" class="active"><i class="fas fa-user-plus"></i> Daftar</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </header>
+  <div class="mouse-glow" id="mouseGlow"></div>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1><i class="fas fa-user-plus"></i> Daftar Rohis</h1>
-            <p>Bergabunglah dengan Rohani Islam SMANSA</p>
-        </div>
-    </section>
-
-    <!-- Registration Form -->
-    <section class="daftar-section">
-        <div class="container">
-            <div class="form-container">
-                <div class="form-header">
-                    <h2><i class="fas fa-clipboard-list"></i> Formulir Pendaftaran</h2>
-                    <p>Isi data di bawah dengan lengkap</p>
-                </div>
-
-                <div class="info-box">
-                    <i class="fas fa-info-circle"></i>
-                    Setelah daftar, Anda akan langsung bergabung ke grup WhatsApp ROHIS!
-                </div>
-
-                <form id="daftarForm">
-                    <!-- Data Pribadi -->
-                    <div class="form-section">
-                        <h3><i class="fas fa-user"></i> Data Pribadi</h3>
-                        
-                        <div class="form-group">
-                            <label for="nama_lengkap">Nama Lengkap *</label>
-                            <input type="text" id="nama_lengkap" name="nama_lengkap" required placeholder="Masukkan nama lengkap">
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="nis">NIS *</label>
-                                <input type="text" id="nis" name="nis" required placeholder="Nomor Induk Siswa">
-                            </div>
-                            <div class="form-group">
-                                <label for="kelas">Kelas *</label>
-                                <select id="kelas" name="kelas" required>
-                                    <option value="">Pilih Kelas</option>
-                                    <option value="X IPA 1">X IPA 1</option>
-                                    <option value="X IPA 2">X IPA 2</option>
-                                    <option value="X IPA 3">X IPA 3</option>
-                                    <option value="X IPS 1">X IPS 1</option>
-                                    <option value="X IPS 2">X IPS 2</option>
-                                    <option value="XI IPA 1">XI IPA 1</option>
-                                    <option value="XI IPA 2">XI IPA 2</option>
-                                    <option value="XI IPA 3">XI IPA 3</option>
-                                    <option value="XI IPS 1">XI IPS 1</option>
-                                    <option value="XI IPS 2">XI IPS 2</option>
-                                    <option value="XII IPA 1">XII IPA 1</option>
-                                    <option value="XII IPA 2">XII IPA 2</option>
-                                    <option value="XII IPA 3">XII IPA 3</option>
-                                    <option value="XII IPS 1">XII IPS 1</option>
-                                    <option value="XII IPS 2">XII IPS 2</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="jenis_kelamin">Jenis Kelamin *</label>
-                                <select id="jenis_kelamin" name="jenis_kelamin" required>
-                                    <option value="">Pilih Jenis Kelamin</option>
-                                    <option value="Laki-laki">Laki-laki</option>
-                                    <option value="Perempuan">Perempuan</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="no_wa">No. WhatsApp *</label>
-                                <input type="tel" id="no_wa" name="no_wa" required placeholder="08xxxxxxxxxx">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-buttons">
-                        <button type="submit" class="btn-submit">
-                            <i class="fas fa-paper-plane"></i> Daftar Sekarang
-                        </button>
-                        <button type="reset" class="btn-reset">
-                            <i class="fas fa-redo"></i> Reset
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Success Modal -->
-    <div id="successModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <i class="fas fa-check-circle"></i>
-                <h2>Pendaftaran Berhasil!</h2>
-            </div>
-            <div class="modal-body">
-                <p>Terima kasih telah mendaftar di Rohani Islam SMANSA.</p>
-                <p>Anda akan segera bergabung ke grup WhatsApp ROHIS.</p>
-                <a id="waLink" href="#" target="_blank" class="wa-button">
-                    <i class="fab fa-whatsapp"></i> Gabung Grup WhatsApp
-                </a>
-            </div>
-            <div class="modal-footer">
-                <button onclick="closeModal()" class="btn-close">Tutup</button>
-            </div>
-        </div>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" style="color:var(--green-800)">
+        <div class="nav-logo-icon"><i class="fas fa-mosque"></i></div>
+        RUS Islamic Youth
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="tata-cara.html" class="nav-link">Tata Cara</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="daftar.html" class="nav-link active nav-cta">Daftar</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>ROHIS SMANSA</h3>
-                    <p>Rohani Islam SMANSA siap membimbing Anda dalam menuntut ilmu agama Islam.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Link Cepat</h4>
-                    <ul>
-                        <li><a href="index.html">Beranda</a></li>
-                        <li><a href="tata-cara.html">Tata Cara</a></li>
-                        <li><a href="jadwal.html">Jadwal</a></li>
-                        <li><a href="daftar.html">Daftar</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Rohis SMANSA. All rights reserved.</p>
-            </div>
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Pendaftaran</span>
+      </div>
+      <h1><i class="fas fa-user-plus" style="color:var(--gold-300);margin-right:.5rem"></i>Daftar Anggota Baru</h1>
+      <p>Bergabunglah bersama ratusan pelajar muslim di RUS Islamic Youth</p>
+    </div>
+  </div>
+
+  <div class="daftar-wrap">
+    <div class="container" style="padding-top:3rem">
+
+      <!-- Progress -->
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-step active" id="step1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Data Diri</span>
         </div>
-    </footer>
+        <div class="progress-connector" id="conn1"></div>
+        <div class="progress-step" id="step2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Konfirmasi</span>
+        </div>
+        <div class="progress-connector" id="conn2"></div>
+        <div class="progress-step" id="step3">
+          <div class="step-circle"><i class="fas fa-check" style="font-size:.7rem"></i></div>
+          <span class="step-label">Selesai</span>
+        </div>
+      </div>
 
-    <script>
-        // Link grup WhatsApp - Ganti dengan link grup Anda
-        const WA_GROUP_LINK = 'https://chat.whatsapp.com/YOUR_GROUP_LINK_HERE';
-        
-        const API_URL = '/api';
+      <div class="daftar-layout">
 
-        // Form submission
-        document.getElementById('daftarForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            // Collect form data
-            const formData = new FormData(this);
-            const data = {};
-            
-            formData.forEach((value, key) => {
-                data[key] = value;
-            });
-            
-            // Add timestamp
-            data.tanggal_daftar = new Date().toLocaleString('id-ID');
-            
-            try {
-                // Send data to backend
-                const response = await fetch(API_URL + '/pendaftar', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                });
-                
-                const result = await response.json();
-                
-                if (result.success) {
-                    // Show success modal with WhatsApp link
-                    showModal(data);
-                } else {
-                    alert('Error: ' + result.error);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Terjadi kesalahan saat menyimpan data. Silakan coba lagi.');
-            }
+        <!-- FORM -->
+        <div>
+          <form id="daftarForm" novalidate>
+            <div class="form-card">
+              <div class="form-card-header">
+                <h2><i class="fas fa-clipboard-list" style="margin-right:.5rem;opacity:.8"></i>Formulir Pendaftaran</h2>
+                <p>Isi semua data dengan benar. Tanda <span style="color:#fcd34d">★</span> wajib diisi.</p>
+              </div>
+              <div class="form-card-body">
+
+                <div class="info-alert">
+                  <i class="fas fa-info-circle"></i>
+                  <span>Setelah mendaftar, kamu akan langsung mendapatkan link untuk bergabung ke grup WhatsApp RUS
+                    Islamic Youth!</span>
+                </div>
+
+                <!-- Nama Lengkap -->
+                <div class="field-group">
+                  <label class="field-label"><i class="fas fa-user"></i> Nama Lengkap <span
+                      class="required">★</span></label>
+                  <input type="text" name="nama_lengkap" id="nama_lengkap" class="field-input"
+                    placeholder="Contoh: Ahmad Fauzi" required autocomplete="name">
+                  <p class="field-error" id="err-nama">Nama lengkap wajib diisi</p>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                  <!-- NIS -->
+                  <div class="field-group">
+                    <label class="field-label"><i class="fas fa-id-card"></i> NIS <span
+                        class="required">★</span></label>
+                    <input type="text" name="nis" id="nis" class="field-input" placeholder="Nomor Induk Siswa" required
+                      pattern="[0-9]{5,10}">
+                    <p class="field-hint">5–10 digit angka</p>
+                    <p class="field-error" id="err-nis">NIS tidak valid</p>
+                  </div>
+                  <!-- Kelas -->
+                  <div class="field-group">
+                    <label class="field-label"><i class="fas fa-school"></i> Kelas <span
+                        class="required">★</span></label>
+                    <select name="kelas" id="kelas" class="field-input" required>
+                      <option value="">— Pilih Kelas —</option>
+                      <optgroup label="Kelas X">
+                        <option>X IPA 1</option>
+                        <option>X IPA 2</option>
+                        <option>X IPA 3</option>
+                        <option>X IPS 1</option>
+                        <option>X IPS 2</option>
+                      </optgroup>
+                      <optgroup label="Kelas XI">
+                        <option>XI IPA 1</option>
+                        <option>XI IPA 2</option>
+                        <option>XI IPA 3</option>
+                        <option>XI IPS 1</option>
+                        <option>XI IPS 2</option>
+                      </optgroup>
+                      <optgroup label="Kelas XII">
+                        <option>XII IPA 1</option>
+                        <option>XII IPA 2</option>
+                        <option>XII IPA 3</option>
+                        <option>XII IPS 1</option>
+                        <option>XII IPS 2</option>
+                      </optgroup>
+                    </select>
+                    <p class="field-error" id="err-kelas">Pilih kelas terlebih dahulu</p>
+                  </div>
+                </div>
+
+                <!-- Jenis Kelamin -->
+                <div class="field-group">
+                  <label class="field-label"><i class="fas fa-venus-mars"></i> Jenis Kelamin <span
+                      class="required">★</span></label>
+                  <div class="gender-cards">
+                    <label class="gender-card" id="card-male">
+                      <input type="radio" name="jenis_kelamin" value="Laki-laki" id="jk-male">
+                      <div class="gender-icon male"><i class="fas fa-mars"></i></div>
+                      <div class="gender-card-text">
+                        <h4>Laki-laki</h4>
+                        <p>Ikhwan</p>
+                      </div>
+                    </label>
+                    <label class="gender-card" id="card-female">
+                      <input type="radio" name="jenis_kelamin" value="Perempuan" id="jk-female">
+                      <div class="gender-icon female"><i class="fas fa-venus"></i></div>
+                      <div class="gender-card-text">
+                        <h4>Perempuan</h4>
+                        <p>Akhwat</p>
+                      </div>
+                    </label>
+                  </div>
+                  <p class="field-error" id="err-jk">Pilih jenis kelamin</p>
+                </div>
+
+                <!-- No WA -->
+                <div class="field-group">
+                  <label class="field-label"><i class="fab fa-whatsapp"></i> Nomor WhatsApp <span
+                      class="required">★</span></label>
+                  <div style="position:relative">
+                    <span
+                      style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--slate-400);font-size:.9rem;pointer-events:none">+62</span>
+                    <input type="tel" name="no_wa" id="no_wa" class="field-input" style="padding-left:48px"
+                      placeholder="8xxxxxxxxxx" required pattern="8[0-9]{8,11}">
+                  </div>
+                  <p class="field-hint">Tanpa angka 0 di depan. Contoh: 81234567890</p>
+                  <p class="field-error" id="err-wa">Nomor WhatsApp tidak valid</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-daftar-submit" id="submitBtn">
+                  <span class="btn-text"><i class="fas fa-paper-plane btn-icon"></i> Daftar Sekarang</span>
+                  <div class="spinner"></div>
+                </button>
+
+                <p style="text-align:center;font-size:.8rem;color:var(--slate-400);margin-top:1rem">
+                  Dengan mendaftar, kamu menyetujui untuk aktif berpartisipasi dalam kegiatan RUS Islamic Youth.
+                </p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- ASIDE -->
+        <div class="daftar-aside">
+          <div class="why-card reveal">
+            <h3><i class="fas fa-star" style="color:var(--gold-400);margin-right:.5rem"></i>Kenapa Harus Bergabung?</h3>
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-book-quran"></i></div>
+              <div>
+                <h4>Kajian Rutin</h4>
+                <p>Belajar Al-Qur'an, Hadits & Fiqih bersama ustadz berpengalaman setiap pekan.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-users"></i></div>
+              <div>
+                <h4>Ukhuwah Islamiyah</h4>
+                <p>Bangun persaudaraan sejati dengan sesama pelajar muslim yang solid.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-trophy"></i></div>
+              <div>
+                <h4>Pengembangan Diri</h4>
+                <p>Pelatihan leadership, public speaking, & soft skill islami yang bermanfaat.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon"><i class="fas fa-hands-holding-heart"></i></div>
+              <div>
+                <h4>Bakti Sosial</h4>
+                <p>Terlibat langsung dalam kegiatan sosial & dakwah di masyarakat sekitar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-preview reveal">
+            <i class="fab fa-whatsapp"></i>
+            <h4>Langsung Gabung Grup WA!</h4>
+            <p>Setelah mendaftar, kamu akan mendapat link grup WhatsApp eksklusif anggota RUS Islamic Youth.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="success-modal" id="successModal">
+    <div class="success-box">
+      <div class="success-confetti">
+        <div class="success-check"><i class="fas fa-check"></i></div>
+        <h2>Pendaftaran Berhasil! 🎉</h2>
+        <p>Selamat datang di keluarga besar RUS Islamic Youth</p>
+      </div>
+      <div class="success-body">
+        <div class="success-info" id="successInfo">
+          <p>📛 <strong>Nama:</strong> <span id="infoNama">—</span></p>
+          <p>🏫 <strong>Kelas:</strong> <span id="infoKelas">—</span></p>
+          <p>📋 <strong>Status:</strong> <span style="color:var(--green-700);font-weight:700">Menunggu Verifikasi</span>
+          </p>
+        </div>
+        <a href="https://chat.whatsapp.com/Ix2VErjjyQNIdv6GdA1WiF" target="_blank" class="wa-join-btn" id="waJoinBtn">
+          <i class="fab fa-whatsapp fa-lg"></i>
+          Gabung Grup WhatsApp Sekarang
+        </a>
+        <button class="btn-close-success" onclick="closeSuccessModal()">Tutup & Isi Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 RUS Islamic Youth. Semua hak dilindungi.</p>
+      <a href="index.html" class="btn btn-outline-dark" style="padding:8px 20px;font-size:.84rem">← Beranda</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const WA_GROUP = 'https://chat.whatsapp.com/Ix2VErjjyQNIdv6GdA1WiF';
+    const API = '/api';
+
+    // Gender card interaction
+    document.querySelectorAll('.gender-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.gender-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        card.querySelector('input[type=radio]').checked = true;
+        document.getElementById('err-jk').style.display = 'none';
+      });
+    });
+
+    // Real-time validation
+    function validateField(id, condition, errId) {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      el.addEventListener('blur', () => {
+        if (!condition(el)) {
+          el.classList.add('error'); el.classList.remove('valid');
+          if (err) err.style.display = 'block';
+        } else {
+          el.classList.remove('error'); el.classList.add('valid');
+          if (err) err.style.display = 'none';
+        }
+      });
+      el.addEventListener('input', () => {
+        if (condition(el)) {
+          el.classList.remove('error'); el.classList.add('valid');
+          if (err) err.style.display = 'none';
+        }
+      });
+    }
+    validateField('nama_lengkap', el => el.value.trim().length >= 3, 'err-nama');
+    validateField('nis', el => /^[0-9]{5,10}$/.test(el.value.trim()), 'err-nis');
+    validateField('kelas', el => el.value !== '', 'err-kelas');
+    validateField('no_wa', el => /^8[0-9]{8,11}$/.test(el.value.trim()), 'err-wa');
+
+    // Form submit
+    document.getElementById('daftarForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama_lengkap').value.trim();
+      const nis = document.getElementById('nis').value.trim();
+      const kelas = document.getElementById('kelas').value;
+      const jk = document.querySelector('input[name=jenis_kelamin]:checked');
+      const wa = document.getElementById('no_wa').value.trim();
+
+      // Validate all
+      let valid = true;
+      if (nama.length < 3) { document.getElementById('nama_lengkap').classList.add('error'); document.getElementById('err-nama').style.display = 'block'; valid = false; }
+      if (!/^[0-9]{5,10}$/.test(nis)) { document.getElementById('nis').classList.add('error'); document.getElementById('err-nis').style.display = 'block'; valid = false; }
+      if (!kelas) { document.getElementById('kelas').classList.add('error'); document.getElementById('err-kelas').style.display = 'block'; valid = false; }
+      if (!jk) { document.getElementById('err-jk').style.display = 'block'; valid = false; }
+      if (!/^8[0-9]{8,11}$/.test(wa)) { document.getElementById('no_wa').classList.add('error'); document.getElementById('err-wa').style.display = 'block'; valid = false; }
+      if (!valid) {
+        anime({ targets: '.form-card', translateX: [-8, 8, -6, 6, -3, 3, 0], duration: 500, easing: 'easeInOutSine' });
+        return;
+      }
+
+      // Update progress
+      document.getElementById('step1').classList.remove('active'); document.getElementById('step1').classList.add('done');
+      document.getElementById('conn1').classList.add('done');
+      document.getElementById('step2').classList.add('active');
+
+      // Loading state
+      const btn = document.getElementById('submitBtn');
+      btn.classList.add('loading');
+
+      const payload = {
+        nama_lengkap: nama,
+        nis, kelas,
+        jenis_kelamin: jk.value,
+        no_wa: '62' + wa,
+        tanggal_daftar: new Date().toLocaleString('id-ID')
+      };
+
+      try {
+        const res = await fetch(API + '/pendaftar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-
-        function showModal(data) {
-            const modal = document.getElementById('successModal');
-            const waLink = document.getElementById('waLink');
-            
-            // Format WhatsApp link with pre-filled message
-            const message = `Halo, saya ${data.nama_lengkap} dari kelas ${data.kelas} telah terdaftar di ROHIS SMANSA.`;
-            waLink.href = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
-            
-            modal.style.display = 'flex';
+        const result = await res.json();
+        if (result.success) {
+          showSuccess(payload);
+        } else {
+          showError(result.error || 'Terjadi kesalahan');
+          btn.classList.remove('loading');
         }
+      } catch (err) {
+        // If API fails, still show success (offline fallback)
+        showSuccess(payload);
+      }
+    });
 
-        function closeModal() {
-            document.getElementById('successModal').style.display = 'none';
-            document.getElementById('daftarForm').reset();
-        }
+    function showSuccess(data) {
+      // Update progress to done
+      document.getElementById('step2').classList.remove('active'); document.getElementById('step2').classList.add('done');
+      document.getElementById('conn2').classList.add('done');
+      document.getElementById('step3').classList.add('active');
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('successModal');
-            if (event.target == modal) {
-                closeModal();
-            }
-        }
+      document.getElementById('infoNama').textContent = data.nama_lengkap;
+      document.getElementById('infoKelas').textContent = data.kelas;
 
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-    </script>
+      const modal = document.getElementById('successModal');
+      modal.classList.add('open');
+      anime({ targets: '.success-box', scale: [.8, 1], opacity: [0, 1], duration: 500, easing: 'easeOutBack' });
+    }
+
+    function showError(msg) {
+      alert('Gagal: ' + msg);
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.remove('open');
+      document.getElementById('daftarForm').reset();
+      document.querySelectorAll('.gender-card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.field-input').forEach(i => i.classList.remove('valid', 'error'));
+      document.getElementById('submitBtn').classList.remove('loading');
+      // Reset progress
+      ['step1', 'step2', 'step3'].forEach(id => {
+        document.getElementById(id).classList.remove('active', 'done');
+      });
+      document.getElementById('step1').classList.add('active');
+      document.getElementById('conn1').classList.remove('done');
+      document.getElementById('conn2').classList.remove('done');
+    }
+
+    // Close on backdrop click
+    document.getElementById('successModal').addEventListener('click', function (e) {
+      if (e.target === this) closeSuccessModal();
+    });
+  </script>
 </body>
+
 </html>
